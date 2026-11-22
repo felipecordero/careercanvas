@@ -44,6 +44,7 @@ defaultContentLanguageInSubdir = false
   sectionPagesMenu = "main"
   formspreeendpoint = ""
   pexelsapikey = ""
+  youversionappkey = ""
 
   [[params.social]]
     icon = "linkedin-in"
@@ -54,6 +55,12 @@ defaultContentLanguageInSubdir = false
   # [[params.social]]
   #   icon = "calendly"
   #   url = "https://calendly.com/yourlink"
+
+[params.youversion]
+  [params.youversion.bible_ids]
+    en = 3034
+    es = 3291
+    fr = 93
 
 [taxonomies]
   tag = "tags"

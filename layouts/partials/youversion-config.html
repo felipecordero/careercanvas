@@ -1,0 +1,24 @@
+{{ $lang := .Language.Lang }}
+{{ $bibleIds := .Site.Params.youversion.bible_ids | default dict }}
+{{ $bibleId := index $bibleIds $lang | default (index $bibleIds "en") | default 3034 }}
+<div
+  id="youversion-config"
+  data-app-key="{{ .Site.Params.youversionappkey | default "" }}"
+  data-lang="{{ $lang }}"
+  data-bible-id="{{ $bibleId }}"
+  style="display: none;"
+></div>
+<script>
+  (function() {
+    var el = document.getElementById('youversion-config');
+    if (el) {
+      window.YOUVERSION_APP_KEY = el.getAttribute('data-app-key') || '';
+      window.YOUVERSION_LANG = el.getAttribute('data-lang') || 'en';
+      window.YOUVERSION_BIBLE_ID = parseInt(el.getAttribute('data-bible-id') || '3034', 10);
+    } else {
+      window.YOUVERSION_APP_KEY = '';
+      window.YOUVERSION_LANG = 'en';
+      window.YOUVERSION_BIBLE_ID = 3034;
+    }
+  })();
+</script>

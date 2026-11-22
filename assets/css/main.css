@@ -65,6 +65,83 @@
     text-decoration: underline;
   }
 
+  .hero-votd {
+    display: none;
+    margin-top: 1.5rem;
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.125rem 1.25rem;
+    border-radius: 0.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .hero-votd.is-visible {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-votd {
+      margin-left: 0;
+      margin-right: 0;
+      max-width: 32rem;
+    }
+  }
+
+  .hero-votd-quote {
+    margin: 0;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hero-votd-meta {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .hero-votd-version:not(:empty)::before {
+    content: " · ";
+  }
+
+  .hero-votd-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-primary-lighter, #fff);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hero-votd-link:hover {
+    color: #fff;
+  }
+
+  .hero-votd-attribution {
+    display: inline-block;
+    margin: 0.35rem 0 0;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hero-votd-attribution[hidden] {
+    display: none;
+  }
+
+  .hero-votd-attribution:hover {
+    color: rgba(255, 255, 255, 0.85);
+  }
+
   /* Ensure animations stay above background */
   .pexels-bg .morphing-shapes {
     z-index: 2;

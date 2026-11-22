@@ -43,22 +43,26 @@
     {{ $scripts := resources.Get "js/scripts.js" }}
     {{ $gsap := resources.Get "js/gsap-animations.js" }}
     {{ $pexels := resources.Get "js/pexels-background.js" }}
+    {{ $votd := resources.Get "js/verse-of-the-day.js" }}
     {{ $colors := resources.Get "js/dynamic-colors.js" }}
     {{ $deviconFallback := resources.Get "js/devicon-fallback.js" }}
     {{ if eq hugo.Environment "production" }}
       {{ $scripts = $scripts | minify | fingerprint }}
       {{ $gsap = $gsap | minify | fingerprint }}
       {{ $pexels = $pexels | minify | fingerprint }}
+      {{ $votd = $votd | minify | fingerprint }}
       {{ $colors = $colors | minify | fingerprint }}
       {{ $deviconFallback = $deviconFallback | minify | fingerprint }}
     {{ end }}
     {{ partial "pexels-config.html" . }}
+    {{ partial "youversion-config.html" . }}
     {{ partial "color-config.html" . }}
     <script src="{{ $scripts.RelPermalink }}"></script>
     <script src="{{ $deviconFallback.RelPermalink }}"></script>
     <script src="{{ $colors.RelPermalink }}"></script>
     <script src="{{ $gsap.RelPermalink }}"></script>
     <script src="{{ $pexels.RelPermalink }}"></script>
+    <script src="{{ $votd.RelPermalink }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/fslightbox/index.js"></script>
 
     <!-- Dark mode toggle script -->
